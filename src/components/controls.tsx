@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import {
   ArrowUpRight,
   Menu,
@@ -67,7 +67,10 @@ export function Gallery({ lang }: { lang: Lang }) {
   const t = messages[lang],
     [group, setGroup] = useState<"released" | "active">("released");
   const dialog = useRef<HTMLDialogElement>(null);
-  const [item, setItem] = useState(projects[0]);
+  const [item, setItem] = useState<(typeof projects)[number] | null>(null);
+  useLayoutEffect(() => {
+    if (item) dialog.current?.showModal();
+  }, [item]);
   return (
     <MotionConfig reducedMotion="user">
       <section id="projects">
@@ -134,10 +137,7 @@ export function Gallery({ lang }: { lang: Lang }) {
                   key={p.id}
                   className="card released"
                   aria-haspopup="dialog"
-                  onClick={() => {
-                    setItem(p);
-                    dialog.current?.showModal();
-                  }}
+                  onClick={() => setItem(p)}
                 >
                   <Image
                     fill
@@ -155,49 +155,54 @@ export function Gallery({ lang }: { lang: Lang }) {
               );
             })}
         </div>
-        <dialog
-          ref={dialog}
-          aria-labelledby="app-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) dialog.current?.close();
-          }}
-        >
-          <div className="flex gap-7 items-center flex-col sm:flex-row p-7">
-            <button
-              className="circle"
-              aria-label={t.close}
-              onClick={() => dialog.current?.close()}
-            >
-              <X />
-            </button>
-            <Image
-              src={item.screenshots[0]}
-              width={185}
-              height={400}
-              alt={t.preview + " — " + item.name}
-              className="rounded-2xl max-h-[38vh] sm:max-h-[65vh] w-auto"
-            />
-            <div>
-              <h3 id="app-title">{item.name}</h3>
-              <p>{item.description[lang]}</p>
-              {[
-                [item.appStoreUrl, "App Store"],
-                [item.googlePlayUrl, "Google Play"],
-                [item.websiteUrl, t.website],
-                [item.githubUrl, "GitHub"],
-                [item.privacyPolicyUrl?.[lang], t.privacy],
-              ].map(
-                ([url, label]) =>
-                  url && (
-                    <a key={url} href={url}>
-                      {label}
-                      <ArrowUpRight size={18} />
-                    </a>
-                  ),
-              )}
+        {item && (
+          <dialog
+            key={item.id}
+            onClose={() => setItem(null)}
+            ref={dialog}
+            aria-labelledby="app-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) dialog.current?.close();
+            }}
+          >
+            <div className="flex gap-7 items-center flex-col sm:flex-row p-7">
+              <button
+                className="circle"
+                aria-label={t.close}
+                onClick={() => dialog.current?.close()}
+              >
+                <X />
+              </button>
+              <Image
+                loading="eager"
+                src={item.screenshots[0]}
+                width={185}
+                height={400}
+                alt={t.preview + " — " + item.name}
+                className="rounded-2xl bg-zinc-900 h-[min(38vh,400px)] sm:h-[min(65vh,400px)] aspect-[185/400] w-auto shrink-0 object-contain"
+              />
+              <div>
+                <h3 id="app-title">{item.name}</h3>
+                <p>{item.description[lang]}</p>
+                {[
+                  [item.appStoreUrl, "App Store"],
+                  [item.googlePlayUrl, "Google Play"],
+                  [item.websiteUrl, t.website],
+                  [item.githubUrl, "GitHub"],
+                  [item.privacyPolicyUrl?.[lang], t.privacy],
+                ].map(
+                  ([url, label]) =>
+                    url && (
+                      <a key={url} href={url}>
+                        {label}
+                        <ArrowUpRight size={18} />
+                      </a>
+                    ),
+                )}
+              </div>
             </div>
-          </div>
-        </dialog>
+          </dialog>
+        )}
       </section>
     </MotionConfig>
   );

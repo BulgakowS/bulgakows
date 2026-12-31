@@ -71,17 +71,17 @@ export default async function Page({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": "WebSite",
             name: site.name,
             url: site.url.href,
-            email: site.email,
-            logo: new URL("/icon.svg", site.url).href,
-            founder: {
+            image: new URL("/icon.svg", site.url).href,
+            author: {
               "@type": "Person",
               name: "Serhii Bulhakov",
+              email: site.email,
               sameAs: site.linkedin,
             },
-            description: t.studio,
+            description: t.bio,
           }),
         }}
       />
@@ -102,7 +102,7 @@ export default async function Page({ params }: { params: Params }) {
       <div className="details grid md:grid-cols-[1.5fr_1fr] gap-12">
         <section id="about">
           <h2>{t.about}</h2>
-          <p>{t.studio}</p>
+          <p>{t.bio}</p>
         </section>
         <section id="contact">
           <h2>{t.contact}</h2>

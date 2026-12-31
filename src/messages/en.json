@@ -1,31 +1,31 @@
 {
   "projects": "Projects",
-  "about": "About",
+  "about": "About me",
   "contact": "Contact",
   "hero": ["Independent apps.", "Thoughtfully built."],
-  "description": "Designing and building intuitive digital experiences for everyday life.",
+  "description": "These are my side projects, built in my spare time.",
   "explore": "Explore projects",
   "released": "Released",
   "active": "Active development",
   "website": "Official website",
   "close": "Close",
   "back": "Back home",
-  "studio": "Bulhakov Labs is an independent mobile app studio run by Serhii Bulhakov. I build tools for everyday tasks, from taking a photo after dark to planning a group hike. I pair native technology with simple controls so you can focus on what you came to do.",
   "privacy": "Privacy Policy",
   "terms": "Terms of Use",
   "policy": "Read the current privacy policy on the official app website.",
   "privacyText": [
-    "This portfolio uses a language cookie to remember your choice for one year. You can remove it in your browser settings. The site has no analytics scripts, advertising trackers or contact forms.",
-    "Vercel hosts the site and handles requests to deliver its pages. Email links open your email client. LinkedIn, app websites and stores have their own privacy policies.",
-    "For information about a specific app, see its privacy policy below. For questions, contact"
+    "This policy covers Bulhakov Labs, my personal portfolio. I don’t use analytics, advertising trackers or contact forms on this site. Each app has its own privacy policy, linked below.",
+    "The site stores your language choice in a cookie called lang for one year. You can delete it in your browser settings. Vercel hosts the site and processes requests to display its pages. When you visit LinkedIn, an app website or an app store, that service’s privacy policy applies.",
+    "My email link opens your email app. If you send me a message, I’ll receive your email address and the contents of your message. For privacy questions, write to me at"
   ],
   "termsText": [
-    "This site presents apps by Bulhakov Labs. You may browse the portfolio and share links to its pages. Please ask before reusing artwork or screenshots. Names and trademarks belong to their respective owners.",
-    "Features and availability may change. Each app and store has its own terms. Check the relevant listing before downloading an app.",
-    "For questions about these terms, contact"
+    "Bulhakov Labs is my personal portfolio. I share apps I build in my spare time. You’re welcome to browse my projects and share links to these pages.",
+    "Some projects are still in development. Features and availability may change. Before downloading an app, check its store listing and review the terms for both the app and the store.",
+    "Names and trademarks belong to their respective owners. Please ask my permission before reusing my illustrations or screenshots. For permission or questions about these terms, email me at"
   ],
   "language": "Language",
   "menu": "Menu",
   "preview": "App screenshot",
-  "home": "Independent mobile apps"
+  "home": "My side projects",
+  "bio": "I’m Serhii. I enjoy building mobile apps in my spare time. Bulhakov Labs is where I share the apps you can already download and the ones I’m still working on."
 }

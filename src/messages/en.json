@@ -1,0 +1,31 @@
+{
+  "projects": "Projects",
+  "about": "About",
+  "contact": "Contact",
+  "hero": ["Independent apps.", "Thoughtfully built."],
+  "description": "Designing and building intuitive digital experiences for everyday life.",
+  "explore": "Explore projects",
+  "released": "Released",
+  "active": "Active development",
+  "website": "Official website",
+  "close": "Close",
+  "back": "Back home",
+  "studio": "Bulhakov Labs is an independent mobile app studio run by Serhii Bulhakov. I build tools for everyday tasks, from taking a photo after dark to planning a group hike. I pair native technology with simple controls so you can focus on what you came to do.",
+  "privacy": "Privacy Policy",
+  "terms": "Terms of Use",
+  "policy": "Read the current privacy policy on the official app website.",
+  "privacyText": [
+    "This portfolio uses a language cookie to remember your choice for one year. You can remove it in your browser settings. The site has no analytics scripts, advertising trackers or contact forms.",
+    "Vercel hosts the site and handles requests to deliver its pages. Email links open your email client. LinkedIn, app websites and stores have their own privacy policies.",
+    "For information about a specific app, see its privacy policy below. For questions, contact"
+  ],
+  "termsText": [
+    "This site presents apps by Bulhakov Labs. You may browse the portfolio and share links to its pages. Please ask before reusing artwork or screenshots. Names and trademarks belong to their respective owners.",
+    "Features and availability may change. Each app and store has its own terms. Check the relevant listing before downloading an app.",
+    "For questions about these terms, contact"
+  ],
+  "language": "Language",
+  "menu": "Menu",
+  "preview": "App screenshot",
+  "home": "Independent mobile apps"
+}
